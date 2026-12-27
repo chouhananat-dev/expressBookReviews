@@ -1,0 +1,6 @@
+theia@theia-chouhananat:/home/project$ curl -c cookies.txt -X POST http://localho
+st:5000/customer/login -H 'Content-Type: application/json' -d '{"username":"Anat"
+,"password":"Anat@123"}'
+theia@theia-chouhananat:/home/project$ curl -b cookies.txt -X PUT 'localhost:5000
+/customer/auth/review/1?review=Great%20book'
+Review Added by Anat

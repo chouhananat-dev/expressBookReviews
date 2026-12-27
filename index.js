@@ -11,11 +11,11 @@ app.use(express.json());
 app.use("/customer",session({secret:"fingerprint_customer",resave: true, saveUninitialized: true}))
 
 app.use("/customer/auth/*", function auth(req,res,next){
-    const token = req.session.authorization[accesstoken];
+    console.log(req.session)
+    const token = req.session.authorization?.accesstoken;
     if(token){
         const decoded = jwt.verify(token, 'access');
-        if(docded){
-            res.status(200).send("Authorized user!");
+        if(decoded){
             req.user=decoded;
             next();
         }
