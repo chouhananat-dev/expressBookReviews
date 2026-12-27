@@ -1,0 +1,10 @@
+
+theia@theia-chouhananat:/home/project/expressBookReviews$ curl http://localhost:5000/author/Samuel_Beckett
+{
+  "10": {
+    "author": "Samuel Beckett",
+    "title": "Molloy, Malone Dies, The Unnamable, the trilogy",
+    "reviews": {}
+  }
+}theia@theia-chouhananat:/home/project/expressBookReviews$ curl htp://localhost:5000/author/Samuel        
+Book with the given author not found!

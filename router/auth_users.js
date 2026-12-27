@@ -5,8 +5,14 @@ const regd_users = express.Router();
 
 let users = [];
 
-const isValid = (username)=>{ //returns boolean
-//write code to check is the username is valid
+const isValid = (username)=>{ 
+    let user = users.find((item)=>item.username===username);
+    if(user){
+        return true;
+    }
+    else{
+        return false;
+    }
 }
 
 const authenticatedUser = (username,password)=>{ //returns boolean

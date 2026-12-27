@@ -1,0 +1,5 @@
+theia@theia-chouhananat:/home/project/expressBookReviews$ curl http://localhost:5000/registheia@theia-chouhananat:/home/project/expressBookReviews$ c
+url http://localhost:5000/register -H 'Content-Type: application/json' -d '{"username":"Anat","password":"Anat@123"}'
+The user with username: Anat has been registered. Now you can login.the
+theia@theia-chouhananat:/home/project/expressBookReviews$ curl http://localhost:5000/register -H 'Content-Type: application/json' -d '{"username":"Anat","password":"Anat@123"}'
+User with username: Anat already exists!
