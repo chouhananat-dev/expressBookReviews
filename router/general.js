@@ -3,7 +3,7 @@ let books = require("./booksdb.js");
 let isValid = require("./auth_users.js").isValid;
 let users = require("./auth_users.js").users;
 const public_users = express.Router();
-
+const axios = require('axios')
 
 public_users.post("/register", (req,res) => {
   const {username, password} = req.body;
@@ -22,20 +22,45 @@ public_users.post("/register", (req,res) => {
 });
 
 // Get the book list available in the shop
-public_users.get('/',function (req, res) {
-    const book = JSON.stringify(books,null,2);
-    res.send(book);
+public_users.get('/',async function (req, res){
+ try{
+    const getBooks = () => {
+        return new Promise((resolve,reject)=>{
+            if(books){
+                resolve(books)
+            }
+            else{
+                reject(new Error("Books not found"))
+            }
+        })
+    }
+    const booklist = await getBooks();
+    res.send(booklist);
+ }
+ catch(err){
+    res.status(500).send(err)
+ }
 });
-
 // Get book details based on ISBN
-public_users.get('/isbn/:isbn',function (req, res) {
+public_users.get('/isbn/:isbn',async function (req, res) {
   const isbn = req.params.isbn;
-  if(books[isbn]){
-  res.send(books[isbn]);
-  }
-  else{
-    res.status(404).send("Book with the give ISBN not found!");
-  }
+  try{
+    const getBooks = () => {
+        return new Promise((resolve,reject)=>{
+            if(books[isbn]){
+                resolve(books[isbn])
+            }
+            else{
+                reject(new Error("Books not found"))
+            }
+        })
+    }
+    const booklist = await getBooks();
+    res.send(booklist);
+ }
+ catch(err){
+    res.status(500).send(err)
+ }
  });
   
 // Get book details based on author
